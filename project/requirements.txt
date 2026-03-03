@@ -1,0 +1,10 @@
+tensorflow
+keras
+opencv-python
+flask
+numpy
+pandas
+scikit-learn
+pycryptodome
+transformers
+pillow

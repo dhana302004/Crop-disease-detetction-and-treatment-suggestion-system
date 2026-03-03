@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnosis Result | AI Crop Doctor</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+        /* Embedding relevant CSS for single-file simplicity in case of path issues, 
+           but ideally should link to style.css. I will link it. */
+        @import url("{{ url_for('static', filename='css/style.css') }}");
+
+        .result-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .image-section {
+            background: var(--surface-dark);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .treatment-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .treatment-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .treatment-card h4 i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-leaf"></i> Crop Doctor AI
+        </div>
+        <nav>
+            <a href="{{ url_for('index') }}" class="btn-primary" style="padding: 10px 20px; text-decoration: none;">New
+                Diagnosis</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="result-container animate-fade-in">
+            <!-- Left: Image -->
+            <div class="image-section">
+                <h3 style="color: var(--text-muted);">Analyzed Sample</h3>
+                <img src="{{ url_for('uploaded_file', filename=original_image) }}" alt="Analyzed Leaf"
+                    class="image-preview" style="max-height: 400px; object-fit: contain;">
+                <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.9rem;">
+                    <i class="fas fa-lock"></i> Image securely encrypted & stored
+                </p>
+            </div>
+
+            <!-- Right: Diagnosis -->
+            <div class="info-section">
+                <h2
+                    style="color: var(--text-muted); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;">
+                    Diagnosis Result</h2>
+                <h1 class="disease-title">{{ disease }}</h1>
+
+                <div style="margin-bottom: 30px;">
+                    <span style="font-size: 1.1rem; color: var(--text-light);">Confidence Score:</span>
+                    <span class="confidence-badge">{{ confidence }}% Match</span>
+                    <div style="background: #444; height: 6px; border-radius: 3px; margin-top: 10px; overflow: hidden;">
+                        <div
+                            style="width: {{ confidence }}%; background-color: #2ecc71; background-image: var(--gradient-primary); height: 100%;">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px;">
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border-left: 3px solid #3498db;">
+                        <small style="color: var(--text-muted); display: block;">Image Analysis (CNN)</small>
+                        <strong style="font-size: 1.2rem; color: #3498db;">{{ fusion.cnn_score }}%</strong>
+                    </div>
+                    <div
+                        style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; border-left: 3px solid #9b59b6;">
+                        <small style="color: var(--text-muted); display: block;">Symptom analysis (NLP)</small>
+                        <strong style="font-size: 1.2rem; color: #9b59b6;">{{ fusion.nlp_score }}%</strong>
+                    </div>
+                </div>
+
+                <div class="treatment-section">
+                    <h3>Recommended Treatment Plan</h3>
+
+                    <div class="treatment-card">
+                        <h4><i class="fas fa-flask"></i> Chemical Control</h4>
+                        <p>{{ treatment.pesticide }}</p>
+                    </div>
+
+                    <div class="treatment-card">
+                        <h4><i class="fas fa-leaf"></i> Organic Solution</h4>
+                        <p>{{ treatment.organic }}</p>
+                    </div>
+
+                    <div class="treatment-card">
+                        <h4><i class="fas fa-home"></i> Home Remedies</h4>
+                        <p>{{ treatment.home_remedy }}</p>
+                    </div>
+
+                    <div class="treatment-card">
+                        <h4><i class="fas fa-shield-alt"></i> Prevention</h4>
+                        <p>{{ treatment.prevention }}</p>
+                    </div>
+
+                    <div class="treatment-card">
+                        <h4><i class="fas fa-search-plus"></i> Root Cause</h4>
+                        <p>{{ treatment.cause }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Crop Doctor.</p>
+    </footer>
+</body>
+
+</html>
